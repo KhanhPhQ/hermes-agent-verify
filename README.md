@@ -2,7 +2,7 @@
 
 A small, **read-only** check you can run after installing [Hermes Agent](https://hermes-agent.nousresearch.com/docs).
 
-It does not install packages, stop services, or print secret values. It collects the facts you need to tell whether an install is actually working: Hermes is on `PATH`, `hermes doctor` runs, config is readable, provider variable **names** exist, and one real chat turn succeeds.
+It does not install packages, stop services, or print secret values. It collects the facts you need to tell whether an install is actually working: Hermes is on `PATH`, `hermes doctor` runs, config is readable, provider variable **names** exist. A real chat smoke test is a separate manual step in `checklist.md` (step 10) — the script does not run a chat.
 
 ## Files
 
@@ -24,7 +24,7 @@ bash hermes_check.sh
 bash hermes_check.sh --json
 ```
 
-The script prints **names** of provider variables, never their values. It reads `~/.hermes/.env` to see which variable names are set, and uses `hermes --version` and `hermes doctor` for the rest.
+The script prints **names** of provider variables, never their values. It reads `~/.hermes/.env` only; if you use per-profile `.env` files, checklist step 8 checks those manually and `hermes doctor` validates the active profile. Output includes local paths; redact them before sharing publicly.
 
 ## What PASS means
 
@@ -33,7 +33,7 @@ A PASS confirms that, on this machine at this moment:
 - `hermes` is found in a fresh shell and reports a version;
 - `hermes doctor` exits without blocking errors;
 - `hermes doctor` reports config and provider names correctly;
-- a real `hermes chat -q "..."` turn returns the expected line.
+- a real `hermes chat -q "..."` turn returns the expected line — this is a manual step in `checklist.md` (step 10); the script does not run it.
 
 It does **not** prove that every custom tool, chat channel, scheduled job, or third-party account works. It also does not cover Windows outside WSL. See `checklist.md` for the exact boundaries.
 
